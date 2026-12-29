@@ -147,3 +147,150 @@
       margin: 20px 0 25px;
   }
 }
+
+
+/* Project contribution headings */
+
+.contribution-heading {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 18px 0 8px;
+}
+
+
+/* Project technology tags */
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 16px;
+}
+
+.tech-tags span {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #e8ebe3;
+  border: 1px solid #c6cec2;
+  border-radius: 2px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition: background 0.2s ease;
+}
+
+.tech-tags span:hover {
+  background: #dce4d8;
+}
+
+
+/* Project navigation above the content */
+
+.paged #work .project-controls {
+  margin: 0 0 28px;
+  padding: 0 0 16px;
+  border-top: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.paged #work .project-controls button {
+  padding: 8px 14px;
+}
+
+.paged #work .project-choices {
+  gap: 8px;
+}
+
+
+/* Project layout */
+
+.paged #work .project {
+  align-items: start;
+}
+
+.paged #work .art {
+  align-self: center;
+}
+
+.paged #work .project-copy {
+  padding: 0;
+}
+
+.paged #work .project h3 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+
+/* Consistent desktop project positioning */
+
+@media (min-width: 851px) {
+  .paged #work .project {
+      min-height: 380px;
+  }
+
+  .paged #work {
+      padding-top: 28px;
+      padding-bottom: 28px;
+  }
+}
+
+
+/* Tablet layout */
+
+@media (min-width: 621px) and (max-width: 850px) {
+
+  .paged #work .project {
+      min-height: 0;
+      align-items: center;
+  }
+
+}
+
+
+/* Mobile project layout */
+
+@media (max-width: 620px) {
+
+  .paged #work .project-controls {
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      gap: 8px;
+  }
+
+  .paged #work .project-controls button {
+      padding: 6px 9px;
+      font-size: 11px;
+  }
+
+  .paged #work .project-choices {
+      gap: 5px;
+  }
+
+  .paged #work .project {
+      min-height: 0;
+  }
+
+  .paged #work .project h3 {
+      font-size: 25px;
+  }
+
+  .tech-tags {
+      gap: 6px;
+      margin: 16px 0;
+  }
+
+  .tech-tags span {
+      font-size: 10px;
+      padding: 4px 8px;
+  }
+
+  .contribution-heading {
+      margin-top: 16px;
+  }
+
+}
