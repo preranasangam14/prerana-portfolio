@@ -294,3 +294,587 @@
   }
 
 }
+
+
+/* Experience page layout */
+
+#experience.experience {
+  display: block;
+}
+
+.experience-heading {
+  margin-bottom: 32px;
+}
+
+.experience-switcher {
+  width: 100%;
+}
+
+
+/* Experience timeline buttons */
+
+.experience-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  width: calc(100% - 6px);
+  margin-left: 6px;
+  padding: 18px 30px 18px 22px;
+  border: none;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.25s ease,
+              color 0.25s ease;
+}
+
+.experience-option::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b7c2b5;
+  transition: background 0.25s ease,
+              transform 0.25s ease;
+}
+
+.experience-option:hover {
+  background: #eeeee7;
+}
+
+.experience-option[aria-expanded="true"] {
+  background: #e3e9e0;
+  color: var(--green);
+}
+
+.experience-option[aria-expanded="true"]::before {
+  background: var(--green);
+  transform: scale(1.15);
+}
+
+.experience-option[aria-expanded="true"]::after {
+  content: "›";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 23px;
+  color: var(--green);
+}
+
+.experience-date {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.experience-option strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.experience-company {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+
+/* Selected experience details */
+
+.experience-panel {
+  min-width: 0;
+  padding: 8px 0 15px;
+}
+
+.experience-panel .small-label {
+  margin-bottom: 12px;
+}
+
+.experience-panel h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.experience-panel .organization {
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.experience-description {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #4e5952;
+  margin-bottom: 15px;
+}
+
+.experience-panel .tech-tags {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+
+/* Teaching assistant courses */
+
+.teaching-course {
+  margin-top: 18px;
+}
+
+.teaching-course + .teaching-course {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.teaching-course h4 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0 0 4px;
+  color: var(--green);
+}
+
+.course-date {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+
+/* Previous and next experience controls */
+
+.experience-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.experience-controls button {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 7px 12px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.experience-controls button:hover {
+  background: #e3e9e0;
+}
+
+#experience-count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Smooth experience transitions */
+
+@keyframes experience-enter {
+
+  from {
+      opacity: 0;
+      transform: translateY(8px);
+  }
+
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+
+}
+
+.experience-panel.experience-enter {
+  animation: experience-enter 0.35s ease both;
+}
+
+
+/* Desktop experience timeline */
+
+@media (min-width: 761px) {
+
+  .experience-switcher.is-ready {
+      display: grid;
+      grid-template-columns:
+          minmax(0, 0.8fr)
+          minmax(0, 1.2fr);
+      grid-template-rows:
+          repeat(4, auto) auto;
+      column-gap: clamp(35px, 6vw, 80px);
+      align-items: start;
+  }
+
+  .experience-switcher.is-ready .experience-item {
+      display: contents;
+  }
+
+  .experience-item:nth-child(1) .experience-option {
+      grid-row: 1;
+  }
+
+  .experience-item:nth-child(2) .experience-option {
+      grid-row: 2;
+  }
+
+  .experience-item:nth-child(3) .experience-option {
+      grid-row: 3;
+  }
+
+  .experience-item:nth-child(4) .experience-option {
+      grid-row: 4;
+  }
+
+  .experience-option {
+      grid-column: 1;
+      align-self: stretch;
+      min-height: 90px;
+  }
+
+  .experience-switcher.is-ready .experience-panel {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      padding-top: 8px;
+  }
+
+  .experience-controls {
+      grid-column: 2;
+      grid-row: 5;
+  }
+
+  .paged #experience {
+      padding-top: 30px;
+      padding-bottom: 30px;
+  }
+
+}
+
+
+/* Mobile accordion layout */
+
+@media (max-width: 760px) {
+
+  .experience-heading {
+      margin-bottom: 24px;
+  }
+
+  .experience-option {
+      padding: 15px 25px 15px 18px;
+  }
+
+  .experience-option strong {
+      font-size: 15px;
+  }
+
+  .experience-option[aria-expanded="true"]::after {
+      content: "−";
+      font-size: 19px;
+  }
+
+  .experience-option[aria-expanded="false"]::after {
+      content: "+";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 19px;
+      color: var(--muted);
+  }
+
+  .experience-switcher.is-ready .experience-panel {
+      margin: 0 0 0 6px;
+      padding: 20px 16px 20px 18px;
+      border-left: 1px solid var(--line);
+  }
+
+  .experience-panel h3 {
+      font-size: 23px;
+  }
+
+  .experience-panel .organization {
+      font-size: 13px;
+      margin-bottom: 15px;
+  }
+
+  .experience-description {
+      font-size: 14px;
+      line-height: 1.7;
+  }
+
+  .experience-controls {
+      display: none;
+  }
+
+}
+
+
+/* Fallback when JavaScript is unavailable */
+
+.experience-switcher:not(.is-ready)
+.experience-item + .experience-item {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-panel.experience-enter {
+      animation: none;
+  }
+
+  .experience-option,
+  .experience-option::before,
+  .experience-controls button {
+      transition: none;
+  }
+
+}
+
+
+/* Skills page layout */
+
+#skills.skills,
+.paged #skills.skills {
+    display: block;
+}
+
+.skills-heading {
+    margin-bottom: 32px;
+}
+
+#skills .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* Individual skill cards */
+
+#skills .skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 190px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #f3f2eb;
+    transition: background 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+#skills .skill-card:hover {
+    background: #eeefe7;
+    border-color: #aab9a7;
+    transform: translateY(-3px);
+}
+
+
+/* Card icons and numbering */
+
+#skills .skill-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.skill-icon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #526d5a;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.skill-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #82917d;
+}
+
+
+/* Skill category headings */
+
+#skills .skill-card h3 {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.4;
+    margin: 0 0 14px;
+}
+
+
+/* Skill tags */
+
+#skills .skill-card .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+}
+
+#skills .skill-card .tech-tags span {
+    padding: 5px 9px;
+    font-size: 11px;
+    line-height: 1.5;
+    background: #e8ebe3;
+    border: 1px solid #c6cec2;
+    color: var(--green);
+}
+
+#skills .skill-card .tech-tags span:hover {
+    background: #dce4d8;
+}
+
+
+/* animation */
+
+@keyframes skill-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.paged #skills:not([hidden]) .skill-card {
+    animation: skill-enter 0.4s ease backwards;
+}
+
+#skills .skill-card:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+#skills .skill-card:nth-child(2) {
+    animation-delay: 0.09s;
+}
+
+#skills .skill-card:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+#skills .skill-card:nth-child(4) {
+    animation-delay: 0.19s;
+}
+
+#skills .skill-card:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+#skills .skill-card:nth-child(6) {
+    animation-delay: 0.29s;
+}
+
+
+/* Desktop spacing */
+
+@media (min-width: 901px) {
+
+    .paged #skills {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+}
+
+
+/* Tablet layout */
+
+@media (min-width: 621px) and (max-width: 900px) {
+
+    #skills .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #skills .skill-card {
+        padding: 20px;
+        min-height: 180px;
+    }
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 620px) {
+
+    .skills-heading {
+        margin-bottom: 24px;
+    }
+
+    #skills .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #skills .skill-card {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    #skills .skill-card-top {
+        margin-bottom: 14px;
+    }
+
+    #skills .skill-card h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .paged #skills:not([hidden]) .skill-card {
+        animation: none;
+    }
+
+    #skills .skill-card {
+        transition: none;
+    }
+
+    #skills .skill-card:hover {
+        transform: none;
+    }
+
+}
+
+
