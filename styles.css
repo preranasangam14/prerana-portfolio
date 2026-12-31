@@ -902,4 +902,34 @@
 
 }
 
+/* Fix project illustration spacing on mobile */
+
+@media (max-width: 620px) {
+
+  .paged #work .art-trace,
+  .paged #work .art-read {
+      aspect-ratio: auto;
+      height: auto;
+      min-height: 200px;
+      max-height: none;
+      padding: 18px 15px;
+      gap: 16px;
+      justify-content: space-between;
+  }
+
+  .paged #work .art-trace .art-label,
+  .paged #work .art-read .art-label,
+  .paged #work .art-trace .art-bottom,
+  .paged #work .art-read .art-bottom {
+      position: static;
+  }
+
+  .paged #work .paper-demo,
+  .paged #work .book-demo {
+      flex-shrink: 0;
+      max-width: calc(100% - 8px);
+  }
+
+}
+
 
