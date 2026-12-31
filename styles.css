@@ -877,4 +877,29 @@
 
 }
 
+/* Responsive project layout */
+
+@media (min-width: 621px) {
+
+  .paged #work .project {
+      grid-template-columns: repeat(
+          auto-fit, minmax(min(100%, 420px), 1fr)
+      );
+  }
+
+  .paged #work .art {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+  }
+
+  .paged #work .project-copy {
+      min-width: 0;
+      width: 100%;
+      overflow-wrap: break-word;
+  }
+
+}
+
 
